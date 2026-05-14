@@ -1,0 +1,469 @@
+/* 
+  Mohamed Saad Al-Ahmady - Portfolio CSS 
+  Theme: Premium Dark Mode with Neon Blue Accents 
+*/
+
+:root {
+    /* Color Palette */
+    --primary: #0ea5e9;       /* Sky 500 */
+    --primary-dark: #0284c7;  /* Sky 600 */
+    --accent: #38bdf8;        /* Sky 400 */
+    
+    --bg-dark: #0f172a;       /* Slate 900 */
+    --bg-alt: #1e293b;        /* Slate 800 */
+    --bg-card: #0f172a;       /* Card backgrounds */
+    
+    --text-main: #f8fafc;     /* Slate 50 */
+    --text-muted: #cbd5e1;    /* Slate 300 - High Contrast */
+    
+    --border-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Base Styles */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .font-outfit {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Custom Scrollbar for Premium Feel */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--bg-alt);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+/* Utilities */
+.text-accent {
+    color: var(--accent) !important;
+}
+.bg-accent {
+    background-color: var(--accent) !important;
+}
+.text-hover-accent:hover {
+    color: var(--accent) !important;
+    transition: color 0.3s ease;
+}
+.section-bg-alt {
+    background-color: var(--bg-alt);
+}
+.transition-all {
+    transition: all 0.3s ease;
+}
+
+/* Glassmorphism Navbar */
+.glass-nav {
+    background: rgba(15, 23, 42, 0.90) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    transition: all 0.4s ease;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    letter-spacing: -0.5px;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.5rem 1.25rem;
+    margin: 0 0.25rem;
+    transition: color 0.3s ease, background-color 0.3s ease;
+    border-radius: 50px;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link.active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Buttons */
+.btn-custom {
+    padding: 0.8rem 1.75rem;
+    border-radius: 50px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(14, 165, 233, 0.4) !important;
+}
+
+.btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-outline-light:hover {
+    background-color: #fff;
+    color: var(--bg-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.15);
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Abstract Background Glows */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(14,165,233,0.08) 0%, rgba(15,23,42,0) 60%);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hero-section::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    right: -10%;
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, rgba(56,189,248,0.06) 0%, rgba(15,23,42,0) 60%);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.name-title {
+    line-height: 1.1;
+    background: linear-gradient(to right, #ffffff, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -1px;
+}
+
+/* Profile Image */
+.img-wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+.glow-effect {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 105%;
+    height: 105%;
+    background: linear-gradient(45deg, var(--primary), #8b5cf6);
+    border-radius: 50%;
+    filter: blur(30px);
+    opacity: 0.25;
+    z-index: 0;
+    animation: pulseGlow 5s infinite alternate ease-in-out;
+}
+
+@keyframes pulseGlow {
+    0% { opacity: 0.15; transform: translate(-50%, -50%) scale(0.95); }
+    100% { opacity: 0.35; transform: translate(-50%, -50%) scale(1.05); }
+}
+
+.profile-img {
+    width: 350px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--bg-dark);
+    box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.profile-img:hover {
+    transform: scale(1.03) rotate(2deg);
+}
+
+/* Typography & Titles */
+.subtitle {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    margin-bottom: 0.75rem;
+}
+
+.title {
+    font-size: 2.75rem;
+    font-weight: 700;
+    margin-bottom: 0;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+}
+
+/* Cards & Containers */
+.education-card, .skill-category-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.education-card:hover, .skill-category-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(14, 165, 233, 0.3);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.icon-box {
+    width: 55px;
+    height: 55px;
+    border-radius: 14px;
+    background: rgba(14, 165, 233, 0.1);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.education-card:hover .icon-box, .contact-item:hover .icon-box {
+    background: var(--primary);
+    color: #fff;
+    transform: scale(1.1) rotate(-5deg);
+}
+
+/* Skill Badges */
+.skill-badge {
+    background: rgba(14, 165, 233, 0.08);
+    color: var(--accent);
+    border: 1px solid rgba(14, 165, 233, 0.2);
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.skill-badge:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(14, 165, 233, 0.3);
+}
+
+.soft-skills-list li {
+    padding: 0.6rem 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.soft-skills-list li:last-child {
+    border-bottom: none;
+}
+
+.progress {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 50px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Project Cards */
+.project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.project-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+    border-color: rgba(14, 165, 233, 0.4);
+}
+
+.project-img-placeholder {
+    height: 220px;
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 3.5rem;
+    border-bottom: 1px solid var(--border-color);
+    transition: color 0.4s ease, transform 0.4s ease;
+}
+
+.project-card:hover .project-img-placeholder {
+    color: var(--accent);
+}
+.project-card:hover .project-img-placeholder i {
+    transform: scale(1.1);
+    transition: transform 0.4s ease;
+}
+
+.project-card .badge {
+    font-weight: 500;
+    padding: 0.5em 0.8em;
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+}
+
+/* Contact Section */
+.contact-form {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+}
+
+.form-floating > .form-control,
+.form-floating > .form-control-plaintext {
+    padding: 1rem 0.75rem;
+}
+
+.form-floating > label {
+    padding: 1rem 0.75rem;
+    color: var(--text-muted);
+}
+
+.form-control {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    background-color: rgba(15, 23, 42, 0.8);
+    border-color: var(--primary);
+    color: var(--text-main);
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15);
+}
+
+/* Scroll Animations */
+.slide-in-left { animation: slideInLeft 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+.slide-in-right { animation: slideInRight 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-60px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(60px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991.98px) {
+    .glass-nav {
+        background: rgba(15, 23, 42, 0.95) !important;
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+    }
+    .profile-img {
+        width: 280px;
+        height: 280px;
+    }
+    .display-3 {
+        font-size: 3rem;
+    }
+    .hero-section {
+        text-align: center;
+    }
+    .hero-section .d-flex.gap-3 {
+        justify-content: center;
+    }
+    .hero-section p.lead {
+        padding-right: 0 !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .profile-img {
+        width: 220px;
+        height: 220px;
+    }
+    .display-3 {
+        font-size: 2.5rem;
+    }
+    .title {
+        font-size: 2.25rem;
+    }
+}
+
+/* --- GLOBAL TRANSPARENCY & VISIBILITY FIX --- */
+/* 1. Force all text, paragraphs, spans, labels, and icons to be fully opaque and high contrast */
+p, span, label, li, i, a, .text-muted, h1, h2, h3, h4, h5, h6 {
+  opacity: 1 !important;
+}
+
+/* 2. Ensure text colors are bright white instead of faded gray */
+p, .text-muted, label, .nav-link, .small, small, .form-control {
+  color: #ffffff !important;
+  font-weight: 500 !important;
+}
+
+/* 3. Fix fade-in animations so they never get stuck at opacity: 0 */
+.fade-in {
+  opacity: 1 !important;
+}
+
+/* 4. Navbar links visibility */
+.navbar-dark .navbar-nav .nav-link {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+.navbar-dark .navbar-nav .nav-link:hover {
+  color: var(--accent) !important;
+}
+
+/* 5. Ensure buttons, badges, and skill items are fully visible */
+.btn, .badge, .skill-badge {
+  opacity: 1 !important;
+}
